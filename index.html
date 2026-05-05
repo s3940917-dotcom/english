@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CORE_INTERFACE_V8 | GLOBAL_INFRASTRUCTURE</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=JetBrains+Mono:wght@300;500&family=Inter:wght@300;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="grid-bg"></div>
+    <div class="scanlines"></div>
+
+    <!-- HUD NAVIGATION -->
+    <nav class="main-hud" id="main-nav" style="display: none;">
+        <div class="hud-logo">CORE_<span>V8</span></div>
+        <div class="hud-links">
+            <button onclick="navigate('lab')">TECH_LAB</button>
+            <button onclick="navigate('dev')">SYSTEM_DOCS</button>
+            <button onclick="navigate('brain')">NEURAL_LEARNING</button>
+            <button onclick="navigate('game')">LOGIC_GATE</button>
+        </div>
+        <div class="hud-status">STATUS: <span class="online">CONNECTED</span></div>
+    </nav>
+
+    <main class="viewport">
+
+        <!-- MODULE 01: LOGIN -->
+        <section id="login" class="page active">
+            <div class="auth-card">
+                <div class="scanner-line"></div>
+                <h2>USER_AUTHENTICATION</h2>
+                <p>Identity verification required for terminal access.</p>
+                <div class="input-container">
+                    <input type="text" placeholder="OPERATOR_ID" id="username">
+                    <input type="password" placeholder="ACCESS_KEY" id="password">
+                </div>
+                <button class="glow-btn" onclick="handleLogin()">AUTHORIZE_ENTRY</button>
+            </div>
+        </section>
+
+        <!-- MODULE 02: TECH LAB -->
+        <section id="lab" class="page">
+            <header class="section-head">
+                <h1>HARDWARE_INNOVATION</h1>
+                <div class="accent-bar"></div>
+            </header>
+            
+            <div class="tech-grid">
+                <article class="tech-item">
+                    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600" alt="Electronics">
+                    <h3>Nano-Scale Circuits</h3>
+                    <p>Current architecture utilizes photonics to transfer data at the speed of light, bypassing traditional copper limitations.</p>
+                </article>
+                <article class="tech-item">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600" alt="Security">
+                    <h3>Encrypted Infrastructure</h3>
+                    <p>End-to-end quantum encryption ensures that global communication remains private and immune to brute-force attacks.</p>
+                </article>
+                <article class="tech-item">
+                    <img src="https://images.unsplash.com/photo-1531746790731-6c087fecd05a?w=600" alt="AI">
+                    <h3>Cognitive Processing</h3>
+                    <p>Neural units now simulate synaptic firing, allowing machines to learn and adapt to unpredictable environments.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- MODULE 03: SYSTEM DOCS -->
+        <section id="dev" class="page">
+            <div class="blueprint-layout">
+                <div class="code-zone">
+                    <div class="code-header">core_engine.cpp</div>
+                    <pre><code>
+<span class="cmt">// Memory Management Protocol</span>
+<span class="kw">void</span> <span class="fn">InitializeSystem</span>() {
+  <span class="kw">if</span> (node.status != <span class="str">"READY"</span>) {
+    <span class="fn">panic</span>(<span class="str">"Boot Failure"</span>);
+  }
+  <span class="cl">Logger</span>::<span class="fn">Log</span>(<span class="str">"Kernel Loaded"</span>);
+}
+                    </code></pre>
+                </div>
+                <div class="tech-description">
+                    <h2>ENGINEERING_LOGS</h2>
+                    <p>Software stability depends on <strong>Memory Safety</strong> and <strong>Thread Management</strong>. High-level abstractions in modern languages allow for rapid development without sacrificing the performance of the underlying hardware.</p>
+                    <ul class="detail-list">
+                        <li>> Kernel Status: Synchronized</li>
+                        <li>> Thread Count: 256 Active</li>
+                        <li>> Logic Cycle: 0.002ms</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODULE 04: NEURAL LEARNING -->
+        <section id="brain" class="page">
+            <div class="brain-flex">
+                <div class="brain-info">
+                    <h1>LINGUISTIC_ACQUISITION</h1>
+                    <p>Optimizing the human brain for English vocabulary retention:</p>
+                    <div class="method-card">
+                        <h4>Contextual Association</h4>
+                        <p>Do not study words in isolation. Link the term <strong>"Dynamic"</strong> to a moving object. Your brain prioritizes visual-spatial data over abstract text.</p>
+                    </div>
+                    <div class="method-card">
+                        <h4>The Retrieval Effect</h4>
+                        <p>Testing yourself is better than re-reading. Use active recall to pull information from memory to strengthen synaptic pathways.</p>
+                    </div>
+                </div>
+                <div class="brain-visual">
+                    <img src="https://images.unsplash.com/photo-1507413245164-6160d8298b31?w=600" class="brain-img">
+                </div>
+            </div>
+        </section>
+
+        <!-- MODULE 05: LOGIC GATE (The Game) -->
+        <section id="game" class="page">
+            <div class="game-center">
+                <h2>DECRYPTION_MODULE</h2>
+                <p>Reassemble the scrambled technical term to proceed:</p>
+                <div id="word-display" class="scrambled-text">...LOADING...</div>
+                <div class="input-area">
+                    <input type="text" id="user-guess" placeholder="ENTER DECRYPTED WORD">
+                    <button class="glow-btn" onclick="verifyWord()">RUN_VALIDATION</button>
+                </div>
+                <p id="result-msg"></p>
+                <button class="small-link" onclick="initGame()">RESET_ALGORITHM</button>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        function handleLogin() {
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+            if(user && pass) {
+                document.getElementById('login').classList.remove('active');
+                document.getElementById('main-nav').style.display = 'flex';
+                navigate('lab');
+                initGame();
+            }
+        }
+
+        function navigate(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        const techWords = ["software", "hardware", "network", "monitor", "database", "circuit", "processor", "internet", "security", "firewall"];
+        let currentWord = "";
+
+        function initGame() {
+            currentWord = techWords[Math.floor(Math.random() * techWords.length)];
+            let scrambled = currentWord.split('').sort(() => 0.5 - Math.random()).join(' ');
+            document.getElementById('word-display').innerText = scrambled.toUpperCase();
+            document.getElementById('result-msg').innerText = "";
+            document.getElementById('user-guess').value = "";
+        }
+
+        function verifyWord() {
+            const guess = document.getElementById('user-guess').value.toLowerCase();
+            const msg = document.getElementById('result-msg');
+            if(guess === currentWord) {
+                msg.innerText = "SUCCESS: ACCESS GRANTED.";
+                msg.style.color = "#00f2ff";
+            } else {
+                msg.innerText = "ERROR: INCORRECT PARAMETER.";
+                msg.style.color = "#ff0055";
+            }
+        }
+    </script>
+</body>
+</html>
+</body>
+</html>
